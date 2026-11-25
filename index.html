@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Gerenciador de tarefas</title>
+  <meta name="description" content="Crie, edite, conclua e organize suas tarefas. Tudo salvo no seu navegador.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topo">
+      <div>
+        <p class="data" id="hoje"></p>
+        <h1>TaskFlow</h1>
+      </div>
+      <div class="progresso" aria-live="polite">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="trilho" cx="22" cy="22" r="18"/><circle class="anel" id="anel" cx="22" cy="22" r="18"/></svg>
+        <div><strong id="progresso-num">0%</strong><span id="progresso-txt">nenhuma tarefa</span></div>
+      </div>
+    </header>
+
+    <form class="nova" id="form-nova" autocomplete="off">
+      <label class="sr" for="nova-titulo">Nova tarefa</label>
+      <input id="nova-titulo" type="text" maxlength="120" placeholder="O que precisa ser feito?" required>
+      <div class="nova__extras">
+        <label class="campo-mini">Prioridade
+          <select id="nova-prioridade">
+            <option value="baixa">Baixa</option>
+            <option value="media" selected>Média</option>
+            <option value="alta">Alta</option>
+          </select>
+        </label>
+        <label class="campo-mini">Prazo
+          <input id="nova-prazo" type="date">
+        </label>
+        <button class="btn btn--principal" type="submit">Adicionar</button>
+      </div>
+    </form>
+
+    <div class="barra">
+      <div class="filtros" role="tablist" aria-label="Filtrar tarefas">
+        <button class="filtro ativo" role="tab" aria-selected="true" data-filtro="todas">Todas <span id="c-todas">0</span></button>
+        <button class="filtro" role="tab" aria-selected="false" data-filtro="pendentes">Pendentes <span id="c-pendentes">0</span></button>
+        <button class="filtro" role="tab" aria-selected="false" data-filtro="concluidas">Concluídas <span id="c-concluidas">0</span></button>
+      </div>
+      <div class="barra__direita">
+        <label class="sr" for="busca">Buscar</label>
+        <input id="busca" type="search" placeholder="Buscar tarefa">
+        <select id="ordem" aria-label="Ordenar">
+          <option value="criacao">Mais recentes</option>
+          <option value="prazo">Prazo</option>
+          <option value="prioridade">Prioridade</option>
+        </select>
+      </div>
+    </div>
+
+    <ul class="lista" id="lista" aria-live="polite"></ul>
+
+    <footer class="rodape">
+      <button class="link" id="limpar">Excluir concluídas</button>
+      <span>Salvo automaticamente neste navegador</span>
+    </footer>
+  </main>
+
+  <dialog class="modal" id="modal">
+    <form method="dialog" id="form-editar">
+      <h2>Editar tarefa</h2>
+      <label>Título<input id="ed-titulo" type="text" maxlength="120" required></label>
+      <label>Anotações<textarea id="ed-notas" rows="3" maxlength="400" placeholder="Detalhes, links, observações..."></textarea></label>
+      <div class="linha">
+        <label>Prioridade
+          <select id="ed-prioridade">
+            <option value="baixa">Baixa</option>
+            <option value="media">Média</option>
+            <option value="alta">Alta</option>
+          </select>
+        </label>
+        <label>Prazo<input id="ed-prazo" type="date"></label>
+      </div>
+      <div class="modal__acoes">
+        <button type="button" class="btn btn--fantasma" id="ed-cancelar">Cancelar</button>
+        <button type="submit" class="btn btn--principal" value="salvar">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="aviso" id="aviso" role="status" hidden>
+    <span id="aviso-txt"></span>
+    <button class="link" id="desfazer">Desfazer</button>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
